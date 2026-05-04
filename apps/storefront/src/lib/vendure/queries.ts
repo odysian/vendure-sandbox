@@ -50,6 +50,9 @@ export const GetProductDetailQuery = graphql(`
             name
             description
             slug
+            customFields {
+                displayBadge
+            }
             assets {
                 id
                 preview

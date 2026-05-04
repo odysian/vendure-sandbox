@@ -4,6 +4,7 @@ import {useState, useMemo, useTransition} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {usePathname, useRouter} from '@/i18n/navigation';
 import {Button} from '@/components/ui/button';
+import {Badge} from '@/components/ui/badge';
 import {Label} from '@/components/ui/label';
 import {RadioGroup, RadioGroupItem} from '@/components/ui/radio-group';
 import {Separator} from '@/components/ui/separator';
@@ -18,6 +19,7 @@ interface ProductInfoProps {
         id: string;
         name: string;
         description: string;
+        customFields?: Record<string, unknown> | null;
         variants: Array<{
             id: string;
             name: string;
@@ -58,6 +60,10 @@ export function ProductInfo({product, searchParams, currencyCode}: ProductInfoPr
     const currentSearchParams = useSearchParams();
     const [isPending, startTransition] = useTransition();
     const [isAdded, setIsAdded] = useState(false);
+    const displayBadge =
+        typeof product.customFields?.displayBadge === 'string'
+            ? product.customFields.displayBadge
+            : null;
 
     // Initialize selected options from URL
     const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
@@ -145,6 +151,11 @@ export function ProductInfo({product, searchParams, currencyCode}: ProductInfoPr
             {/* Product Title & Price */}
             <div className="space-y-2">
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{product.name}</h1>
+                {displayBadge && (
+                    <Badge variant="secondary" className="w-fit">
+                        {displayBadge}
+                    </Badge>
+                )}
                 {selectedVariant && (
                     <p className="text-2xl md:text-3xl text-muted-foreground font-semibold mt-3">
                         <Price value={selectedVariant.priceWithTax} currencyCode={currencyCode}/>
