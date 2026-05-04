@@ -3,6 +3,7 @@ import {
     DefaultJobQueuePlugin,
     DefaultSchedulerPlugin,
     DefaultSearchPlugin,
+    LanguageCode,
     VendureConfig,
 } from '@vendure/core';
 import { defaultEmailHandlers, EmailPlugin, FileBasedTemplateLoader } from '@vendure/email-plugin';
@@ -58,7 +59,17 @@ export const config: VendureConfig = {
     },
     // When adding or altering custom field definitions, the database will
     // need to be updated. See the "Migrations" section in README.md.
-    customFields: {},
+    customFields: {
+        Product: [
+    {
+      name: 'displayBadge',
+      type: 'string',
+      label: [{ languageCode: LanguageCode.en, value: 'Display badge' }],
+      nullable: true,
+      public: true,
+    },
+  ],
+    },
     plugins: [
         GraphiqlPlugin.init(),
         AssetServerPlugin.init({
