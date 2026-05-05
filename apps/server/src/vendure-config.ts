@@ -10,6 +10,7 @@ import { defaultEmailHandlers, EmailPlugin, FileBasedTemplateLoader } from '@ven
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
+import { FeaturedProductsPlugin } from './plugins/featured-products';
 import 'dotenv/config';
 import path from 'path';
 
@@ -104,5 +105,6 @@ export const config: VendureConfig = {
                 ? path.join(__dirname, '../dist/dashboard')
                 : path.join(__dirname, 'dashboard'),
         }),
+        FeaturedProductsPlugin,
     ],
 };
